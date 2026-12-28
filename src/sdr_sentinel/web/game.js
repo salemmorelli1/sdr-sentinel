@@ -232,7 +232,7 @@
     $("odds").hidden = !playing;
     $("odds").textContent = showOdds ? "Hide odds" : "Show odds";
     $("witness").innerHTML =
-      `${portrait(focus)}<div class="who"><b>${B.names[focus]}</b><small>${B.occupations[focus]} · ${B.venues[focus]}</small></div><div class="quote">“${bios[focus]}”</div><div class="switch">${btn("prev", icon("left"), "icon", 'aria-label="Previous witness"')}${btn("next", icon("right"), "icon", 'aria-label="Next witness"')}</div>`;
+      `${portrait(focus)}<div class="who"><b>${B.names[focus]}</b><small>${B.occupations[focus]} · ${B.venues[focus]}</small></div><div class="quote">“${bios[focus]}”</div><div class="switch">${btn("profile", icon("book"), "icon", 'aria-label="Witness file" title="Witness file"')}${btn("prev", icon("left"), "icon", 'aria-label="Previous witness"')}${btn("next", icon("right"), "icon", 'aria-label="Next witness"')}</div>`;
     $("book").hidden = $("new").hidden = !playing;
     $("entries").textContent = game?.log.length || 0;
     const n = game?.log.length || 0;
@@ -262,7 +262,7 @@
         : "Keyboard, touch or gamepad";
   }
   function ticket() {
-    return `<div class="between"><span class="over">${cap(role)} · LV ${level}</span><span class="row ticket">${icon("film")} ${game.films}/2 film</span></div>`;
+    return `<div class="between"><span class="over">${cap(role)} · LV ${level} · ${Math.min(6, game.log.length + Number(game.phase === "choose"))}/6</span><span class="row ticket">${icon("film")} ${game.films}/2 film</span></div>`;
   }
   function choose() {
     const cards = cardOf(focus),
@@ -364,6 +364,27 @@
     else render();
     announce(B.names[i] + ", " + B.venues[i]);
   }
+  function profile() {
+    const who = focus;
+    const context = [
+      "Iris developed the festival stills. She kept the envelopes, but the studio took the proofs.",
+      "Otto replaced the catch on each can. His repair book lists the materials on his bench.",
+      "Ada checked the luggage slips. Rain had washed the ink from a corner of the master label.",
+      "Vera sang over the silent print. The screen test ended when the projector lamp failed.",
+      "Luc signed the hotel receipt. Two film cans arrived wrapped in the same newspaper.",
+      "Finn hosted a preview in the lantern room. He never met the director’s assistant.",
+    ];
+    const records = game ? game.log.filter((e) => e.who === who) : [];
+    const cards = game ? cardOf(who) : [];
+    open(
+      "Witness file",
+      `<div class="row">${portrait(who)}<div><h3>${B.names[who]}</h3><small>${B.occupations[who]} · ${B.venues[who]}</small></div></div>
+      <p>“${bios[who]}”</p><p>${context[who]}</p>
+      ${cards.length && game.phase === "choose" ? "<h3>Available accounts</h3>" + cards.map((c) => `<div class="report"><b>${initials(c.root)} · ${B.topics[c.topic][0]} · ${c.accuracy}%</b><small>${c.copy ? "Relayed from " + B.names[game.deck[c.root].who] : "Firsthand recollection"} · ${B.repeated(game.log, c) ? "Already on file" : "New source"}</small></div>`).join("") : ""}
+      ${records.length ? "<h3>Statements on file</h3>" + records.map((e) => `<div class="report"><p>${quote(e)}</p><small>${initials(e.root)} · ${description(e, game.log.slice(0, game.log.indexOf(e)))}</small></div>`).join("") : ""}
+      <small>Biographical details set the scene. Only numbered accounts and verified frames change the odds.</small>${btn("close", "Back to case", "primary")}`,
+    );
+  }
   function guide() {
     open(
       "How to play",
@@ -374,7 +395,7 @@
  <li><b>Film checks.</b> You have two per game. Memorize the symbol on the gold frame marked KEEP. A correct answer verifies that detail for the Analyst or withholds the current statement for the Archivist. A miss spends the film.</li>
  <li><b>Midnight.</b> After six rounds the Analyst opens one vault. The Archivist wins if it contains a decoy. Replay the interviews and compare the reports to the truth.</li></ol>
  <h3>Controls</h3><div class="guide-grid">${["Action", "Keyboard", "Gamepad", "Move focus", "Tab / Shift Tab", "Stick / D-pad", "Activate", "Enter / Space", "A / Cross", "Witness", "← → or 1–6", "LB / RB", "Evidence", "L", "Y / Triangle", "Guide", "H", "Menu", "Back", "Esc", "B / Circle"].map((s) => `<span>${s}</span>`).join("")}</div><p class="padState">${padCaption()}</p>
- <p>On a phone, use the arrows beside the witness to cycle portraits. Press a gamepad button while the tab is active to connect. Increase the level for a more selective rival and faster film. Higher levels give the human Analyst less reliable reports and the rival Analyst more reliable ones.</p>
+ <p>Select the book beside a witness to view their source file. On a phone, use the arrows beside the witness to cycle portraits. Press a gamepad button while the tab is active to connect. Increase the level for a more selective rival and faster film. Higher levels give the human Analyst less reliable reports and the rival Analyst more reliable ones.</p>
  <p>Every character, place and report in this game is fictional. Only your current session holds the case. Reloading begins a new setup.</p>${btn("close", "Understood", "primary")}`,
     );
   }
@@ -655,6 +676,9 @@
           render(true);
           announce(description(game.log.at(-1), game.log.slice(0, -1)));
         }
+        break;
+      case "profile":
+        profile();
         break;
       case "guide":
         guide();

@@ -23,8 +23,7 @@ def build() -> None:
     extra = [
         f
         for f in SITE.rglob("*")
-        if f.is_symlink()
-        or (f.is_file() and f.relative_to(SITE).as_posix() not in FILES)
+        if f.is_symlink() or (f.is_file() and f.relative_to(SITE).as_posix() not in FILES)
     ]
     if extra:
         raise SystemExit("Choose an empty dist/site directory before building.")

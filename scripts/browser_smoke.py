@@ -7,6 +7,8 @@ from pathlib import Path
 
 from playwright.sync_api import Page, expect, sync_playwright
 
+from sdr_sentinel.review import Case, review
+
 SITE = Path(__file__).resolve().parents[1] / "dist/site/index.html"
 PAD = """
 window.pads=[null,{index:1,mapping:'standard',connected:true,axes:[0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0}))}];
@@ -54,6 +56,9 @@ def play(page: Page, role: str, case: int, level: int) -> None:
     page.fill("#seed", str(case))
     click(page, "setseed")
     click(page, "begin")
+    click(page, "profile")
+    expect(page.locator("#title")).to_have_text("Witness file")
+    click(page, "close")
     assert page.locator("#pins button").count() == 6
     for n in range(1, 7):
         if n == 1 and role == "analyst":
@@ -91,6 +96,8 @@ def play(page: Page, role: str, case: int, level: int) -> None:
     data = json.loads(download.value.path().read_text())
     assert data["level"] == level and data["role"] == role and data["seed"] == case
     assert len(data["log"]) == 6
+    report = review(Case.model_validate(data))
+    assert report.won == data["won"] and report.film_used == 1
     assert data["log"][0]["result"] == ("verified" if role == "analyst" else "withheld")
     assert abs(sum(data["posterior"]) - 1) < 1e-10
     click(page, "setup")
@@ -102,9 +109,7 @@ def run(url: str) -> None:
         browser = pw.chromium.launch(
             executable_path=os.getenv("CHROMIUM") or None, args=["--disable-gpu"]
         )
-        page = browser.new_page(
-            viewport={"width": 1440, "height": 900}, reduced_motion="reduce"
-        )
+        page = browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
         page.set_default_timeout(6500)
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)

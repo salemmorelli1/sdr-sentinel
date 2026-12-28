@@ -1182,3 +1182,38 @@ dialog::backdrop {
     scroll-margin-top: calc(var(--bar) + var(--strip));
   }
 }
+@media (max-width: 1180px) and (min-width: 941px) {
+  #witness .quote {
+    font-size: 13px;
+  }
+  #witness .portrait {
+    width: 46px;
+  }
+  #witness {
+    gap: 10px;
+  }
+  #witness .switch {
+    gap: 3px;
+  }
+  #witness .switch button {
+    padding: 5px;
+  }
+}
+@media (max-width: 425px) {
+  #witness {
+    gap: 8px;
+    padding-inline: 11px;
+  }
+  #witness .switch {
+    gap: 4px;
+  }
+  #witness .switch button {
+    padding: 7px;
+  }
+  .who small {
+    font-size: 11px;
+  }
+  .ticket {
+    font-size: 11px;
+  }
+}

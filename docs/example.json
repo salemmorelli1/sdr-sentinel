@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "seed": 1143,
+  "level": 5,
+  "role": "analyst",
+  "vault": 4,
+  "verdict": 2,
+  "log": [
+    {
+      "topic": 8,
+      "accuracy": 91,
+      "root": 7,
+      "who": 4,
+      "copy": false,
+      "id": 7,
+      "seal": 0,
+      "claim": false,
+      "result": "heard"
+    },
+    {
+      "topic": 3,
+      "accuracy": 87,
+      "root": 8,
+      "who": 3,
+      "copy": false,
+      "id": 8,
+      "seal": 0,
+      "claim": false,
+      "result": "verified",
+      "fact": false
+    },
+    {
+      "topic": 0,
+      "accuracy": 82,
+      "root": 9,
+      "who": 1,
+      "copy": false,
+      "id": 9,
+      "seal": 3,
+      "claim": true,
+      "result": "heard"
+    },
+    {
+      "topic": 0,
+      "accuracy": 84,
+      "root": 2,
+      "who": 3,
+      "copy": false,
+      "id": 2,
+      "seal": 0,
+      "claim": true,
+      "result": "missed"
+    },
+    {
+      "topic": 7,
+      "accuracy": 78,
+      "root": 4,
+      "who": 5,
+      "copy": false,
+      "id": 4,
+      "seal": 2,
+      "claim": true,
+      "result": "heard"
+    },
+    {
+      "topic": 6,
+      "accuracy": 75,
+      "root": 5,
+      "who": 0,
+      "copy": false,
+      "id": 5,
+      "seal": 2,
+      "claim": false,
+      "result": "heard"
+    }
+  ],
+  "posterior": [
+    0,
+    0,
+    0.6717225447581994,
+    0.02954497097176206,
+    0.2987324842700386,
+    0
+  ],
+  "won": false
+}

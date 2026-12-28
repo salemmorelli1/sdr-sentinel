@@ -14,6 +14,66 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install ".[dev]"
+      - run: python -m pytest -q
+      - if: matrix.python == '3.12'
+        run: |
+          ruff check .
+          ruff format --check .
+          mypy src
+          node scripts/simulate.cjs benchmark > "$RUNNER_TEMP/check.csv"
+          diff -u docs/simulation.csv "$RUNNER_TEMP/check.csv"
+
+  windows:
+    name: Windows Git Bash
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Test setup and review outside the repository
+        shell: bash
+        run: |
+          repo="$PWD"
+          cd "$HOME"
+          bash "$repo/scripts/07-sdr-sentinel.sh" setup
+          bash "$repo/scripts/07-sdr-sentinel.sh" review "$repo/docs/example.json"
+
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - run: docker compose up --build --wait --wait-timeout 90
+      - name: Check local reviewer
+        run: |
+          curl -fsS http://127.0.0.1:8007/healthz
+          curl -fsS http://127.0.0.1:8007/api/review -H "Content-Type: application/json" --data-binary @docs/example.json | python -c 'import json,sys; r=json.load(sys.stdin); assert len(r["history"])==6 and r["vault"]=="Grand Hotel"'
+      - if: failure()
+        run: docker compose logs
+      - if: always()
+        run: docker compose down
+
   game:
     name: Check game and assemble Pages
     runs-on: ubuntu-latest
@@ -29,7 +89,7 @@ jobs:
       - run: node --test tests/rules.test.cjs
       - run: python scripts/build_pages.py
       - run: |
-          python -m pip install "playwright>=1.51,<2"
+          python -m pip install ".[browser]"
           python -m playwright install --with-deps chromium
           python scripts/browser_smoke.py
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -39,7 +99,7 @@ jobs:
   deploy:
     name: Publish verified game
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: game
+    needs: [game, python, windows, container]
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
@@ -64,6 +124,6 @@ jobs:
         with:
           python-version: '3.12'
       - run: |
-          python -m pip install "playwright>=1.51,<2"
+          python -m pip install ".[browser]"
           python -m playwright install --with-deps chromium
           python scripts/browser_smoke.py "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
