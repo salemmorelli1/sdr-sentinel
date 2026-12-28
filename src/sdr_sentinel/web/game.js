@@ -255,11 +255,8 @@
  </div>`;
   }
   function padCaption() {
-    return activePad === "active"
-      ? "Controller connected"
-      : activePad === "unknown"
-        ? "Use a standard controller"
-        : "Keyboard, touch or gamepad";
+    if (activePad === "switch") return "Switch Pro connected";
+    return activePad === "active" ? "Controller connected" : "Keyboard, touch or gamepad";
   }
   function ticket() {
     return `<div class="between"><span class="over">${cap(role)} · LV ${level} · ${Math.min(6, game.log.length + Number(game.phase === "choose"))}/6</span><span class="row ticket">${icon("film")} ${game.films}/2 film</span></div>`;
@@ -394,8 +391,8 @@
  <li><b>Watch the source ID.</b> A relayed quote shares the original ID. Repeated accounts add no weight. Witnesses may misremember details. The vault probabilities update automatically.</li>
  <li><b>Film checks.</b> You have two per game. Memorize the symbol on the gold frame marked KEEP. A correct answer verifies that detail for the Analyst or withholds the current statement for the Archivist. A miss spends the film.</li>
  <li><b>Midnight.</b> After six rounds the Analyst opens one vault. The Archivist wins if it contains a decoy. Replay the interviews and compare the reports to the truth.</li></ol>
- <h3>Controls</h3><div class="guide-grid">${["Action", "Keyboard", "Gamepad", "Move focus", "Tab / Shift Tab", "Stick / D-pad", "Activate", "Enter / Space", "A / Cross", "Witness", "← → or 1–6", "LB / RB", "Evidence", "L", "Y / Triangle", "Guide", "H", "Menu", "Back", "Esc", "B / Circle"].map((s) => `<span>${s}</span>`).join("")}</div><p class="padState">${padCaption()}</p>
- <p>Select the book beside a witness to view their source file. On a phone, use the arrows beside the witness to cycle portraits. Press a gamepad button while the tab is active to connect. Increase the level for a more selective rival and faster film. Higher levels give the human Analyst less reliable reports and the rival Analyst more reliable ones.</p>
+ <h3>Controls</h3><div class="guide-grid">${["Action", "Keyboard", activePad === "switch" ? "Switch Pro" : "Gamepad", "Move focus", "Tab / Shift Tab", "Stick / D-pad", "Activate", "Enter / Space", "A / Cross", "Witness", "← → or 1–6", "L / R", "Evidence", "L", activePad === "switch" ? "X" : "Y / Triangle", "Guide", "H", "+ / Menu", "Back", "Esc", "B / Circle"].map((s) => `<span>${s}</span>`).join("")}</div><p class="padState">${padCaption()}</p>
+ <p>Select the book beside a witness to view their source file. On a phone, use the arrows beside the witness to cycle portraits. Press a gamepad button while the tab is active to connect. Use the controller icon or − to check bindings, center the sticks or choose the Switch Pro layout. The right stick scrolls. Increase the level for a more selective rival and faster film. Higher levels give the human Analyst less reliable reports and the rival Analyst more reliable ones.</p>
  <p>Every character, place and report in this game is fictional. Only your current session holds the case. Reloading begins a new setup.</p>${btn("close", "Understood", "primary")}`,
     );
   }

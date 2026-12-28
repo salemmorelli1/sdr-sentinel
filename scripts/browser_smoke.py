@@ -5,6 +5,7 @@ import os
 import sys
 from pathlib import Path
 
+from controller_smoke import controller
 from playwright.sync_api import Page, expect, sync_playwright
 
 from sdr_sentinel.review import Case, review
@@ -132,6 +133,7 @@ def run(url: str) -> None:
         play(page, "analyst", 1143, 1)
         controls(page)
         assert not errors, errors
+        controller(browser.new_page(), url)
         browser.close()
     print(
         f"Verified {url} — both roles, film, history, export, six viewports and emulated gamepad."

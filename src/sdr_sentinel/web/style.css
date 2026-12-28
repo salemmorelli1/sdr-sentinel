@@ -1217,3 +1217,22 @@ dialog::backdrop {
     font-size: 11px;
   }
 }
+
+@media (max-width: 540px) {
+  .playing #brand span {
+    display: none;
+  }
+}
+@media (max-width: 940px) {
+  .playing #desk .padfocus {
+    scroll-margin-top: calc(var(--bar) + var(--strip) + 12px);
+  }
+}
+#modal .padfocus {
+  scroll-margin-top: 84px;
+}
+@media (min-width: 941px) {
+  body:has(#padOpen.padOnline) main {
+    height: calc(100dvh - var(--bar) - 36px);
+  }
+}

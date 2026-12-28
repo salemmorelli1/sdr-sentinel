@@ -20,15 +20,29 @@ Start as **Analyst** at **level 3**. Select **Begin case**, choose an open portr
 - **Review the evidence.** Select an earlier round in **Evidence** to inspect the odds at that point. After the verdict, replay the statements against the truth or choose **Download case file** for a JSON record.
 - **Play the same deal again.** Select the case number above **Begin case** and enter 1–999999. Keep the role and level the same. A new interview order can change the ending.
 
-Use a mouse or touch, or press a button on a standard gamepad while the game tab is active. The hosted HTTPS page is the easiest way to use a controller.
+## Nintendo Switch Pro Controller
 
-| Action | Keyboard | Standard gamepad |
+Connect via Bluetooth or a USB data cable. Open the game in a desktop browser, focus the tab and press and release a button. The first press connects the controller. Wait for the highlighted selection before pressing **A**.
+
+| Action | Switch Pro | Keyboard |
 | --- | --- | --- |
-| Move focus and select | Tab / Shift+Tab, Enter or Space | Left stick or D-pad, A / Cross |
-| Change witness | Left / Right or 1–6 | LB / RB |
-| Evidence | L | Y / Triangle |
-| How to play | H | Menu |
-| Close a panel | Esc | B / Circle |
+| Move focus | Left stick or D-pad | Tab / Shift+Tab |
+| Select / back | A / B | Enter or Space / Esc |
+| Change witness or step through the evidence log | L / R | Left / Right or 1–6 for witnesses |
+| Focus difficulty in setup / view evidence in play | X | L for evidence |
+| Open witness file | Y | Tab to the book, then Enter |
+| Step through controls | ZL / ZR | Shift+Tab / Tab |
+| Guide / controller settings | + / − | H / Tab to the controller icon |
+
+While watching a film, wait for the choices before pressing **A**. The film cannot be skipped or closed using the controller. Disconnecting the controller leaves the game running. Reloading the page clears the case.
+
+Open the controller icon or press **−** outside a game dialog. If the browser identifies your Switch Pro as a generic gamepad, choose **Nintendo Switch Pro** under **Button layout**. The default Switch layout uses **A** on the right and **B** at the bottom. The standard preset uses the bottom button to select and the right button to go back.
+
+- **Check the sticks.** Release both sticks and choose **Center sticks**. Increase the dead zone if the dots drift. The right stick scrolls vertically.
+- **Remap an input.** Choose its row, release the buttons, then press the desired button or move a stick as shown. Reusing an input swaps the two assignments. Press Escape or choose **Cancel** to stop, or **Restore defaults** to start over. Changing layout resets button assignments.
+- **Reconnect.** Release the buttons and center the left stick. You can keep playing with a mouse or touch. If the browser blocks the controller in a downloaded copy, use the HTTPS game link above.
+
+Settings stay in browser storage when available. Each game keeps separate profiles for Switch and generic devices, mapping type and input counts. Two controllers with the same profile share settings. No controller IDs are saved. The automated [controller tests](scripts/controller_smoke.py) simulate standard and raw inputs in Chromium. Check the live bindings on your own hardware.
 
 Every person, place and account is fictional. The game uses bundled illustrations and a seeded deck. It requests no location, camera, microphone or personal records. The current case lives in the tab. Reloading clears it.
 
@@ -70,7 +84,7 @@ curl -fsS http://127.0.0.1:8007/api/review \
 
 The [game rules](src/sdr_sentinel/web/rules.js) are independent of the interface. The rival ranks interviews by expected information gain. [Python](src/sdr_sentinel/review.py) independently replays the fictional deal with exact rational weights. The [test suite](tests/) compares 500 exports across both implementations and exercises all ten levels.
 
-The [workflow](.github/workflows/pages.yml) checks Python 3.11–3.13, Windows Git Bash, Docker and Chromium before publishing eight static files. It then plays both roles on the public URL and checks their exports. The gamepad test uses emulated input.
+The [workflow](.github/workflows/pages.yml) checks Python 3.11–3.13, Windows Git Bash, Docker and Chromium before publishing ten static files. It then plays both roles on the public URL and checks their exports. The gamepad test uses emulated input.
 
 To reproduce the rule tests and the 20,000-game comparison with Node.js 24, run these commands from the project folder.
 

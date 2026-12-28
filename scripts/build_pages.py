@@ -8,6 +8,8 @@ WEB = ROOT / "src/sdr_sentinel/web"
 SITE = ROOT / "dist/site"
 FILES = (
     "index.html",
+    "controller.css",
+    "controller.js",
     "style.css",
     "mark.svg",
     "game.js",
